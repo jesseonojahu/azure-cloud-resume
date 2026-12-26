@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesse Onojah, Cloud Resume</title>
+</head>
+<body>
+    <header>
+        <h1>Jesse Onojah</h1>
+        <p>Aspiring Cloud Engineer | Azure | Security</p>
+        <p>Visitors: <span id="visitor-count">...</span></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Summary</h2>
+            <p>IT support professional with an MSc in Cyber Security (Distinction), moving into cloud and security. Holds CompTIA Security+ and Microsoft SC-900, and is building hands-on Azure projects covering infrastructure as code and CI/CD.</p>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            <h3>1st Line IT Support / Service Desk Analyst, Modern Networks</h3>
+            <p>May 2026 to August 2026</p>
+            <ul>
+                <li>Deliver 1st and 2nd line support for M365, Entra ID, Windows 10/11, VPN and network issues, maintaining 95%+ SLA across a high daily ticket volume.</li>
+            </ul>
+
+            <h3>Carer, Vida Supported Living</h3>
+            <p>November 2026 to present</p>
+            <ul>
+                <li>Maintained documentation of care delivery in compliance with regulations</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <h3>MSc Cyber Security, University of Hertfordshire</h3>
+            <p>Distinction</p>
+            <h3>BSc Computer Science, Federal University Lokoja</h3>
+            <p>[Year]</p>
+        </section>
+
+        <section>
+            <h2>Certifications</h2>
+            <ul>
+                <li>CompTIA Security+</li>
+                <li>Microsoft SC-900</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <h3>Azure Cloud Resume Challenge</h3>
+            <p>A static resume site on Azure with a visitor counter, built with Infrastructure as Code and GitHub Actions. In progress.</p>
+            <h3>Microsoft 365 Administration and Security Lab</h3>
+            <p>Tenant setup and configuration, documented on GitHub.</p>
+            <h3>InsiderGuard</h3>
+            <p>Machine learning insider threat detection app, converted from my MSc dissertation.</p>
+        </section>
+    </main>
+
+    <script>
+        fetch("https://jesse-resume-api-ebaugxgrf3brdua7.uksouth-01.azurewebsites.net/api/visitors")
+            .then(r => r.json())
+            .then(d => document.getElementById("visitor-count").textContent = d.count)
+            .catch(() => document.getElementById("visitor-count").textContent = "unavailable");
+    </script>
+</body>
+</html>
