@@ -81,3 +81,56 @@ resource "azurerm_cosmosdb_sql_container" "counter" {
     }
   }
 }
+resource "azurerm_service_plan" "plan" {
+  name                = "ASP-rgcloudresume-82ad"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = "UK South"
+  os_type             = "Linux"
+  sku_name            = "FC1"
+}
+data "azurerm_storage_account" "deploy" {
+  name                = "rgcloudresume921f"
+  resource_group_name = azurerm_resource_group.rg.name
+}
+
+resource "azurerm_function_app_flex_consumption" "app" {
+  name                           = "jesse-resume-api"
+  resource_group_name            = azurerm_resource_group.rg.name
+  location                       = "UK South"
+  service_plan_id                = azurerm_service_plan.plan.id
+  storage_container_type         = "blobContainer"
+  storage_container_endpoint     = "https://rgcloudresume921f.blob.core.windows.net/app-package-jesse-resume-api-1e9aabc"
+  storage_authentication_type    = "StorageAccountConnectionString"
+  storage_access_key             = data.azurerm_storage_account.deploy.primary_access_key
+  runtime_name                   = "python"
+  runtime_version                = "3.14"
+  maximum_instance_count         = 100
+  instance_memory_in_mb          = 2048
+  https_only                     = true
+  client_certificate_mode        = "Required"
+  webdeploy_publish_basic_authentication_enabled = false
+
+  tags = {
+    "hidden-link: /app-insights-resource-id" = "/subscriptions/7247f518-bba7-482c-a3cb-c83b22200b95/resourceGroups/rg-cloudresume/providers/microsoft.insights/components/jesse-resume-api"
+  }
+
+  site_config {
+    ip_restriction_default_action     = "Allow"
+    scm_ip_restriction_default_action = "Allow"
+
+    cors {
+      allowed_origins     = ["https://jessecloudresume.z33.web.core.windows.net", "https://portal.azure.com"]
+      support_credentials = false
+    }
+  }
+
+  lifecycle {
+    ignore_changes = [
+      app_settings,
+      storage_access_key,
+      site_config[0].application_insights_connection_string,
+      site_config[0].ip_restriction_default_action,
+      site_config[0].scm_ip_restriction_default_action,
+    ]
+  }
+}
