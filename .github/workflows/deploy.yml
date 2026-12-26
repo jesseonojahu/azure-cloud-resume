@@ -39,6 +39,6 @@ jobs:
           cd api
           zip -r ../api.zip . -x ".venv/*" "__pycache__/*" ".pytest_cache/*"
           cd ..
-          az functionapp deploy --resource-group rg-cloudresume --name jesse-resume-api --src-path api.zip --type zip --remote-build
+          az functionapp deploy --resource-group rg-cloudresume --name jesse-resume-api --src-path api.zip --type zip --build-remote true
       - name: Deploy website
         run: az storage blob upload --account-name jessecloudresume --container-name '$web' --name index.html --file index.html --overwrite --auth-mode login
